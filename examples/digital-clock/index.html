@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retro Digital Clock</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+        body {
+            background-color: #050510; /* Dark blue background */
+            color: #00f3ff; /* Neon Blue color */
+            font-family: 'Press Start 2P', cursive;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            /* Blue glow effect */
+            text-shadow: 2px 2px 8px rgba(0, 243, 255, 0.8);
+            
+            /* Scanlines effect */
+            background-image: linear-gradient(transparent 50%, rgba(0, 0, 0, 0.5) 50%);
+            background-size: 100% 4px;
+        }
+
+        #app {
+            text-align: center;
+            padding: 40px;
+            border: 4px solid #00f3ff; /* Neon Blue Border */
+            background-color: rgba(5, 5, 16, 0.9);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.6);
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+        }
+
+        #time-display {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+        }
+
+        #seconds-container {
+            font-size: 1.2rem;
+            margin-top: 10px;
+        }
+
+        .slash {
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <h1>DIGITAL CLOCK</h1>
+        
+        <div id="time-display">--:-- --</div>
+        
+        <div id="seconds-container">
+            <span class="slash">/</span>
+            <span id="seconds-display">--</span> (seconds)
+        </div>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>
