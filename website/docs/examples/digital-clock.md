@@ -1,72 +1,78 @@
-# Retro Digital Clock Tutorial
+# Digital Clock Tutorial
 
-In this tutorial, we will build a "Retro Digital Clock" with a Neon Blue style using HTML, CSS, and JavaScript.
+In this tutorial, we will build a simple **Digital Clock** console application using the **JMiniApp Framework**.
 
 ## Goal
 
-Create a clock that looks like a retro screen. It will show the current time (hours and minutes) and the seconds on a separate line below.
+We want to create an application that demonstrates the framework's **Lifecycle** methods:
+1.  **Initialize**: Set up the clock resources.
+2.  **Run**: Execute the main loop to display time.
+3.  **Shutdown**: Clean up resources properly.
 
-## Step 1: Create the Folder
+## Step 1: Project Structure
 
-Create a new folder named `digital-clock` inside the `examples/` directory.
+First, create a new folder structure inside `examples/`:
+`examples/digital-clock/src/main/java/com/jminiapp/examples/clock/`
 
-## Step 2: The Interface (HTML & CSS)
+Then, create the Java file `DigitalClockApp.java` inside that folder.
 
-We use HTML for the structure and CSS to create the Neon Blue style.
+## Step 2: The Java Code
 
-Create an `index.html` file:
+We extend the `JMiniApp` base class. This requires us to implement `initialize`, `run`, and `shutdown`.
 
-```html
-<div id="app">
-    <h1>DIGITAL CLOCK</h1>
-    <div class="clock-container">
-        <div id="time-display">--:-- --</div>
-        
-        <div id="seconds-container">
-            <span class="slash">/</span>
-            <span id="seconds-display">--</span> (seconds)
-        </div>
-    </div>
-</div>
+```java
+package com.jminiapp.examples.clock;
 
-Note: We added CSS styles in the <head> of the file to give it the neon blue look, the scanlines effect, and the retro font.
+import com.jminiapp.core.api.JMiniApp;
+import com.jminiapp.core.api.JMiniAppConfig;
+import com.jminiapp.core.engine.JMiniAppRunner;
+import java.util.Scanner;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 
-Step 3: The Logic (JavaScript)
-We use JavaScript to get the current time and update the screen every second.
+public class DigitalClockApp extends JMiniApp {
+    private boolean running;
+    private Scanner scanner;
 
-Create a main.js file:
+    public DigitalClockApp(JMiniAppConfig config) {
+        super(config);
+    }
 
-JavaScript
+    @Override
+    protected void initialize() {
+        System.out.println("Initializing Digital Clock...");
+        this.scanner = new Scanner(System.in);
+        this.running = true;
+    }
 
-function updateClock() {
-    const timeDisplay = document.getElementById("time-display");
-    const secondsDisplay = document.getElementById("seconds-display");
+    @Override
+    protected void run() {
+        System.out.println("=== DIGITAL CLOCK ===");
+        System.out.println("Press 'Enter' to refresh time. Type 'exit' to stop.");
+
+        while (running) {
+            String input = scanner.nextLine();
+            if ("exit".equalsIgnoreCase(input.trim())) {
+                running = false;
+            } else {
+                LocalTime now = LocalTime.now();
+                System.out.println(">>> " + now.format(DateTimeFormatter.ofPattern("HH:mm:ss")));
+            }
+        }
+    }
+
+    @Override
+    protected void shutdown() {
+        System.out.println("Clock stopped. Goodbye!");
+        scanner.close();
+    }
     
-    const now = new Date();
-
-    // Calculate hours, minutes, and am/pm
-    let hours = now.getHours();
-    const ampm = hours >= 12 ? 'pm' : 'am';
-    
-    // Convert to 12-hour format
-    hours = hours % 12;
-    // If hour is 0 (midnight), change it to 12
-    hours = hours ? hours : 12; 
-    
-    // Add "0" if the number is small
-    const hoursStr = String(hours).padStart(2, '0');
-    const minutes = String(now.getMinutes()).padStart(2, '0');
-    const seconds = String(now.getSeconds()).padStart(2, '0');
-
-    // Update the text on the screen
-    timeDisplay.textContent = `${hoursStr}:${minutes} ${ampm}`;
-    secondsDisplay.textContent = seconds;
+    public static void main(String[] args) {
+        JMiniAppRunner.run(DigitalClockApp.class, args);
+    }
 }
+## Step 3: Configuration (pom.xml)
+You need a pom.xml file in the examples/digital-clock/ folder to manage dependencies. Ensure the mainClass is set to: com.jminiapp.examples.clock.DigitalClockApp
 
-// Start the clock immediately
-updateClock();
-
-// Update every second
-setInterval(updateClock, 1000);
 Conclusion
-You have created a stylish Retro Clock! This example shows how to use Date() and setInterval() to handle time updates.
+By extending JMiniApp, we created a functional console application that automatically handles configuration and lifecycle management, allowing us to focus on the business logic.
